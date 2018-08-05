@@ -2,4 +2,4 @@
 
 * [Services and Implementations](https://github.com/Will-Clinic/WA-Will-Clinic/wiki/Services-and-Implementations)
 * [Change Log](https://github.com/Will-Clinic/WA-Will-Clinic/wiki/Change-log)
-  *[v1.2.0](https://github.com/Will-Clinic/WA-Will-Clinic/wiki/Change-log/#iteration2)
+  * [v1.2.0](https://github.com/Will-Clinic/WA-Will-Clinic/wiki/Change-log/#iteration2)
