@@ -1,0 +1,14 @@
+The most recent changes will always be on the README of the application and this will be a collection of all changes in one place to see the application history.
+
+### Iteration 3
+
+***
+### Iteration 2 v1.2.0
+
+* Intake form updated for ease and readability
+* Basic matching by selected library complete (TODO range matching)
+* About and resources pages updated
+* Leagal documents built out into viable CSS
+* Color scheme update to change with logged-in user type
+* Attorney validation partial implimented. (TODO Intigrate email confirmation if Attorney has not registered an email)
+* Veteran validation offloaded to Attorney at meeting time.
