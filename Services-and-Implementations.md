@@ -43,7 +43,7 @@ These are implemented within the LawyerService model. This where a majority of t
 
 ### FindAsync(string id)
 
->This method is used to find a specific lawyer within the database via an id. This id is created through registration >process and is stored via Identity which is why in this instance the variable is of type string.
+>This method is used to find a specific lawyer within the database via an id. This id is created through registration process and is stored via Identity which is why in this instance the variable is of type string.
 
 ### GetLawyerByPrincipleAsync(ClaimsPrinciple principle)
 
