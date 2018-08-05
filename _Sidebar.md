@@ -1,4 +1,4 @@
 ### [Will Clinic Wiki](https://github.com/Will-Clinic/WA-Will-Clinic/wiki)
 
-* [Services and Implementations]()
-* [Change Log]()
+* [Services and Implementations](https://github.com/Will-Clinic/WA-Will-Clinic/wiki/Services-and-Implementations)
+* [Change Log](https://github.com/Will-Clinic/WA-Will-Clinic/wiki/Change-log)
