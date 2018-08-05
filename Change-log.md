@@ -1,6 +1,9 @@
 The most recent changes will always be on the README of the application and this will be a collection of all changes in one place to see the application history.
 
-### Iteration 3
+### Iteration 3 v1.3.0
+
+Hot Fixes:
+1. Fixed the email validation link to appropriately route and pass in parameters to validate a veteran registration
 
 ***
 ### Iteration 2 v1.2.0
