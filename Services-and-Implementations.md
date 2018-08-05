@@ -1,0 +1,1 @@
+This page goes over the designed services of the Will Clinic application. 
