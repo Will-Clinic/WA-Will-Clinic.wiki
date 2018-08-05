@@ -5,14 +5,56 @@ This page is formatted with the following to show what the interface is and what
 * Service (Interface)
   * Implementation of Service (Model)
 
+Table Of Contents
+> * [IEmailSender](#iemailsender)
+>   * EmailSender
+> * [ILawyerService](#ilawyerservice)
+>   * LaywerService 
 
 ***
-### Email Sender 
+### IEmailSender 
 
-This service is responsible for emails for user verification, notifications and administration purposes. It contains the follow method signature(s):
+This service is responsible for emails for user verification, notifications and administration purposes. It contains the following method signature(s):
 ```c#
-Task<bool> SendEmailAsync(string recipientAddress 
+Task<bool> SendEmailAsync(string recipientAddress, string subject, string htmlContent, string plainText);
+```
+The EmailSender model implements this interface and uses it with the SendGrid API to send emails dependent on what their contents are. Depending on where this is being instantiated will determine if the email content is for user validation, notifications or administration purposes.
+***
+### ILawyerService
+
+This service provides access to queries and CRUD operations on Lawyer entities. It also provides abstractions to many-to-many relationships that use junction tables to reduce the overall complexity of these operations. It contains the following method signature(s):
+```c#
+Task<Lawyer> GetLawyerByPrincipalAsync(ClaimsPrincipal principal);
+Task<Lawyer> FindAsync(string id);
+Task<bool> TryUpdateAsync(Lawyer lawyer);
+Task<bool> LockOutAsync(string id);
+Task<IEnumerable<LawyerSchedule>> GetSchedulesAsync(string lawyerId);
+Task<bool> AddScheduleAsync(LawyerSchedule lawyerSchedule);
+Task<bool> UpdateScheduleAsync(LawyerSchedule lawyerSchedule);
+Task<bool> DeleteScheduleAsync(LawyerSchedule lawyerSchedule);
+Task<bool> AddLibraryToLawyerAsync(string lawyerId, long libraryId);
+Task<bool> RemoveLibraryFromLawyerAsync(string lawyerId, long libraryId);
+Task<bool> MergeLibraryListWithLawyerAsync(string lawyerId, IEnumerable<long> libraryIds);
+Task<bool> MatchWithVeteranAsync(string lawyerId, string veteranId);
+Task<bool> VerifyBarStatus(string id);
 ```
 
+These are implemented within the LawyerService model. This where a majority of the interactions regarding lawyer information will be handled through the application. Refer below for more information regarding the methods.
 
+### FindAsync(string id)
+
+>This method is used to find a specific lawyer within the database via an id. This id is created through registration >process and is stored via Identity which is why in this instance the variable is of type string.
+
+### GetLawyerByPrincipleAsync(ClaimsPrinciple principle)
+
+> This method is used to find a Lawyer by a given Claims principle. Inside the method we check to see if Identity has a 
+> lawyer with a given principle. A null is returned if the user given to us by Identity is null otherwise we continue by
+> including the schedules and libraries associated with that user id.
+
+### GetSchedulesAsync(string lawyerId)
+
+> This method is how we retrieve schedules based off of a given lawyerId. We use the lawyerId as our parameter to create a
+> list of schedules from the LawyerSchedules table. 
+
+### 
 
