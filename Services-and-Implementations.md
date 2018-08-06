@@ -100,7 +100,9 @@ These are implemented within the LawyerService model. This where a majority of t
 
 ### MergeLibraryListWithLawyerAsync(string lawyerId, IEnumerable< long > libraryIds)
 
-> This method is used to perform CRUD operations on the many-to-many relationships between a specific lawyer and specific library. This takes in the parameters of type string lawyerId and IEnumerable< long > libraryIds. Based off of the incoming libraryIds 
+> This method is used to perform CRUD operations on the many-to-many relationships between a specific lawyer and specific library. This takes in the parameters of type string lawyerId and IEnumerable< long > libraryIds. Based off of the incoming libraryIds and lawyerId, a call is made to the database to get the existing relationships stored in currentLibraryIds. After, the libraryIds are then iterated through except those that exist within the currentLibraryIds and a new LawyerLibraryJunction is added per libraryId. 
+
+> After this call, The method iterates through the currentLibraryIds except those matching the libraryIds and is removing old relationships between the Lawyer and associated Libraries. Following that there is a try-catch block that attempts to save the changes to the database and will return true on success or it will catch the error and log it, returning a false. 
 
 ### LockOutAsync(string id)
 
