@@ -3,7 +3,12 @@ The most recent changes will always be on the README of the application and this
 ### Iteration 3 v1.3.0
 
 Hot Fixes:
-1. Fixed the email validation link to appropriately route and pass in parameters to validate a veteran registration
+* Fixed the email validation link to appropriately route and pass in parameters to validate a veteran registration
+
+<br/>
+
+Major Updates:
+* Updated from 2.0 to 2.1.3 to prepare for deprecation
 
 <br/>
 
