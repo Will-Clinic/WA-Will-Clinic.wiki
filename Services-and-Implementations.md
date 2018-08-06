@@ -68,5 +68,42 @@ These are implemented within the LawyerService model. This where a majority of t
 
 <br/>
 
+### AddScheduleAsync(LawyerSchedule lawyerSchedule)
+
+> This method is used to add a schedule to a specific lawyer. It takes in a paramater of type LawyerSchedule. It first checks if the incoming parameter is null and if it is, it will log the information and return a false. If it passes this check, it will add the changes to the database. There is a try-catch to save the changes to the database in which if it is successful, it will return a true, otherwise it will log the error and return false
+
+<br/>
+
+### UpdateScheduleAsync(LawyerSchedule lawyerSchedule)
+
+> Method that will update the incoming schedule in the database. It takes in a parameter of type LawyerSchedule. The method first checks if the incoming parameter is null or if the requested schedule doesn't exist within the database, it will log an error and return a false. After this check, the method proceeds to update the database with the incoming schedule information. Then in a try-catch block, it will try to save the changes and if it is successful it will return a true or catch and log the error and return a false
+
+<br/>
+
+### DeleteScheduleAsync(LawyerSchedule lawyerSchedule)
+
+> This method is used to removed the specific schedule in the database. It takes in a parameter of type LawyerSchedule. It will first check if the incoming parameter is null or if the requested schedule doesn't exist within the databse, it will log an error and return a false. After this check, it will remove the schedule from the database. Then in a try-catch block, it will attempt to save the changes and on success will return a true or catch and log the error then return false.
+
+<br/>
+
 ### 
 
+### LockOutAsync(string id)
+
+> Currently Not implemented
+
+<br/>
+
+### TryUpdateAsync(Lawyer lawyer)
+
+> Currently Not implemented
+
+<br/>
+
+### VerifyBarStatus(string id)
+
+> Currently Not implemented
+
+<br/>
+
+***
