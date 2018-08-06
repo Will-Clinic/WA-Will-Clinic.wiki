@@ -86,7 +86,17 @@ These are implemented within the LawyerService model. This where a majority of t
 
 <br/>
 
-### 
+### AddLibraryToLawyerAsync(string lawyerId, long libraryId)
+
+> Method that adds a specific library to a specific lawyer. It takes in the parameters of type string lawyerId and string libraryId. It first will check if the connection already exists and will return false if it does. After this check, the method proceeds to create a LawyerLibraryJunction with the lawyerId and the libraryId and storing that within the LawyerLibraryJunction table. Then in a try-catch block it tries to save the changes to the database and returns true on success or catches the error and logs it, returning a false.
+
+<br/>
+
+### RemoveLibraryFromLawyerAsync(string lawyerId, long libraryId)
+
+> This method is used to remove a specific library from the associated lawyer id. It takes in the parameters of type string lawyerId and string libraryId. First, the method takes these two parameters to create a LawyerLibraryJunction object named junction. After, junction is checked to see if it is null at which point it will log the error and return false. After this check, it will then remove the requested junction from the database. In a try-catch block, it will try to save the changes and return a true or catch the error and log it, returning a false.
+
+<br/> 
 
 ### LockOutAsync(string id)
 
