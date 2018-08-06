@@ -98,6 +98,10 @@ These are implemented within the LawyerService model. This where a majority of t
 
 <br/> 
 
+### MergeLibraryListWithLawyerAsync(string lawyerId, IEnumerable< long > libraryIds)
+
+> This method is used to perform CRUD operations on the many-to-many relationships between a specific lawyer and specific library. This takes in the parameters of type string lawyerId and IEnumerable< long > libraryIds. Based off of the incoming libraryIds 
+
 ### LockOutAsync(string id)
 
 > Currently Not implemented
