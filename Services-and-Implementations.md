@@ -10,6 +10,7 @@ Table Of Contents
 >   * EmailSender
 > * [ILawyerService](#ilawyerservice)
 >   * LaywerService 
+<br/>
 
 ***
 ### IEmailSender 
@@ -19,6 +20,9 @@ This service is responsible for emails for user verification, notifications and 
 Task<bool> SendEmailAsync(string recipientAddress, string subject, string htmlContent, string plainText);
 ```
 The EmailSender model implements this interface and uses it with the SendGrid API to send emails dependent on what their contents are. Depending on where this is being instantiated will determine if the email content is for user validation, notifications or administration purposes.
+
+<br/>
+
 ***
 ### ILawyerService
 
@@ -41,9 +45,13 @@ Task<bool> VerifyBarStatus(string id);
 
 These are implemented within the LawyerService model. This where a majority of the interactions regarding lawyer information will be handled through the application. Refer below for more information regarding the methods.
 
+<br/>
+
 ### FindAsync(string id)
 
 >This method is used to find a specific lawyer within the database via an id. This id is created through registration process and is stored via Identity which is why in this instance the variable is of type string.
+
+<br/>
 
 ### GetLawyerByPrincipleAsync(ClaimsPrinciple principle)
 
@@ -51,10 +59,14 @@ These are implemented within the LawyerService model. This where a majority of t
 > lawyer with a given principle. A null is returned if the user given to us by Identity is null otherwise we continue by
 > including the schedules and libraries associated with that user id.
 
+<br/>
+
 ### GetSchedulesAsync(string lawyerId)
 
 > This method is how we retrieve schedules based off of a given lawyerId. We use the lawyerId as our parameter to create a
 > list of schedules from the LawyerSchedules table. 
+
+<br/>
 
 ### 
 
