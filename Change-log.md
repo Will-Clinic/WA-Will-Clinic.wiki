@@ -5,6 +5,8 @@ The most recent changes will always be on the README of the application and this
 Hot Fixes:
 1. Fixed the email validation link to appropriately route and pass in parameters to validate a veteran registration
 
+<br/>
+
 ***
 ### Iteration 2 v1.2.0
 
