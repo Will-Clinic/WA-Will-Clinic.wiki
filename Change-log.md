@@ -8,7 +8,7 @@ Hot Fixes:
 <br/>
 
 Major Updates:
-* Updated from 2.0 to 2.1.3 to prepare for deprecation
+* Updated from 2.0 to 2.1.2 to prepare for deprecation
 
 <br/>
 
