@@ -151,7 +151,7 @@ if they are validated to perform lawyer duties. It scrapes the [WSBA](https://ww
 ### GetAllLibraries()
 > 
 
-<br/>
+***
 ### IMatchService
 > This service matches a lawyer with a veteran. It uses dependency injection look for a established matches and displays them on the lawyer and veteran Razor Pages.
 
@@ -172,3 +172,12 @@ if they are validated to perform lawyer duties. It scrapes the [WSBA](https://ww
 
 #### GetMatchAsync()
 > This method returns a lawyer that has matched with the veteran who is currently logged in. Lawyer information is retrieved from the VeteranLawyerMatch table.
+
+#### GetLawyerAvailability()
+> This method returns a list of a lawyer's available days and times for a veteran to view. It is unknown whether this method is actually being used because it involves the LawyerAvailability class, which is considered obsolete.
+
+#### AcceptTimeSlot()
+> This method allows a veteran to accept a given time slot for a lawyer. Once the time slot is approved, it is removed from the LawyerAvailability table. Because this method is also using the obsolete LawyerAvailability class, it might not be used.
+
+#### HasCompletedForm()
+> This method determines 
