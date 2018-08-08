@@ -10,6 +10,9 @@ Hot Fixes:
 Major Updates:
 * Updated from 2.0 to 2.1.2 to prepare for deprecation
 * Re-implemented Azure Key Vaults and included documentation with application breakdown and quick tutorial
+* Filtered libraries without an associated lawyer so veterans cannot select a library without a lawyer
+* Refactored Intake form to save upon early exiting, and it will validate the if all of the required inputs to ensure that nothing is missing
+* Cleaned up profile CSS and added link functionality to access specific pages quickly
 
 <br/>
 
