@@ -4,12 +4,12 @@ Table Of Contents
 <br/>
 
 ***
-###IMatchService
+### IMatchService
 > This service matches a lawyer with a veteran. It uses dependency injection look for a established matches and displays them on the lawyer and veteran Razor Pages.
-<br/>
+
 #### IsInQueue()
 > This method determines whether a veteran is in the queue to be matched with a lawyer. It grabs the logged in veteran's user info and searches VeteranQueue table to see if the veteran is in it. If found, the method returns true. Otherwise, it returns false.
-<br/>
+
 #### IsMatched()
 > This method determines whether a logged in lawyer or veteran is matched. It detects whether the user is a lawyer or veteran and then searches for their ID in the VeteranLawyerMatches table. A match returns true, and no match returns false.
 <br/>
