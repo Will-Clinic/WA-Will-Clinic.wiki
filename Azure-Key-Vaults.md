@@ -89,6 +89,10 @@ For this application our variables are:
   * ProductionConnection
   * DefaultConnection
 
+<br/>
+
+### Startup.cs
+
 We also take advantage of user secrets to ensure that any sensitive data that can't live within the vault is secured on our application and within the deployed app settings. We are not calling our user secrets within the Startup.cs file however, we build it as a configuration within the Program.cs. So your configuration constructor will be bare:
 
 ```C#
@@ -109,3 +113,26 @@ This changes a bit when it comes to our development db connection string as this
 ```
 "Server=(localdb)\\MSSQLLocalDB;Database=WillClincTest;Trusted_Connection=True;MultipleActiveResultSets=true"
 ```
+
+So in our application, we need to remove the special backslashes `\` as if we store this within the vault, it will quickly become:
+```
+Server=(localdb)\\\\
+```
+
+Which effectively renders our string useless. We can use string interpolation to combat this:
+```C#
+ options.UseSqlServer($"Server=(localdb)\\{Configuration["ProductionConnection"]}"));
+```
+
+Otherwise you could utilize and appsettings.json to store your localdb connection string. This is useful if for some reason you would like your local databases to follow a specific naming convention for a team and removes the possibility of spelling mistakes.
+
+<br/>
+
+### Program.cs
+
+This is where a lot of the differences will show up. First will be the packages at the top of the program which make the following functionality possible:
+```c#
+using Microsoft.Azure.KeyVault;
+using Microsoft.Azure.Services.AppAuthentication;
+```
+
