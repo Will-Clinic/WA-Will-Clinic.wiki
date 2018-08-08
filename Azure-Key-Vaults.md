@@ -74,6 +74,8 @@ This is a nifty feature within Azure and allows your application to communicate 
 
 Now you will want to find your Azure Key Vault within your portal and select Access Policies. You'll want to Add New in the Secret permissions and then select Get and List. After, you'll want to Select a Principle and find your web application that you wish to grant that access too. Select okay and make sure you save your changes. Now when you go to your web application, your 500 error should no longer exist and you should be up and running.
 
+It is a little mis-leading but in order to add other accounts to your specific vault, you first need to invite team members via the Access manager or IAM through the vault settings. Then you can add those accounts as access policies so that multiple local machines can have access to the vault. An invite exists within the Access Policies creation but as of writing this, it doesn't seem to incorporate that same functionality.
+
 <br/>
 
 ***
