@@ -5,6 +5,7 @@
   2. [ILawyerService](https://github.com/Will-Clinic/WA-Will-Clinic/wiki/Services-and-Implementations/#ilawyerservice)
   3. [ILawyerVerificationService](https://github.com/Will-Clinic/WA-Will-Clinic/wiki/Services-and-Implementations#ilawyerverificationservice)
   4. [ILibrarySevice](https://github.com/Will-Clinic/WA-Will-Clinic/wiki/Services-and-Implementations#ilibraryservice)
+  5. [IMatchService](https://github.com/Will-Clinic/WA-Will-Clinic/wiki/IMatchService)
 * [Azure Key Vault](https://github.com/Will-Clinic/WA-Will-Clinic/wiki/Azure-Key-Vaults)
 * [Change Log](https://github.com/Will-Clinic/WA-Will-Clinic/wiki/Change-log)
   * [v1.3.0](https://github.com/Will-Clinic/WA-Will-Clinic/wiki/Change-log/#iteration3)
