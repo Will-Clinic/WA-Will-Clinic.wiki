@@ -132,6 +132,12 @@ Note: Bar Code can be called Bar ID, Bar number, or Licence Number as well.They 
 
 This service is responsible for injecting the dependency for the web scrapper to verify the Lawyer's bar code, email, and 
 if they are validated to perform lawyer duties. It scrapes the [WSBA](https://www.mywsba.org/PersonifyEbusiness/Default.aspx?TabID=1538&Usr_ID=000000009999). It contains one method to be implemented.
+```C#
+string BuildUrl(int num);
+async Task<BarInfo> FetchBarInfoAsync(string url);
+public async Task<bool> IsValidLawyerAsync(int barNumber, string email)
+```
+
 
 ### Task<bool> IsValidLawyerAsync(int number, string email);
 > This method takes in the Lawyer's bar code as number and their email as string. Within this method it calls on two helper methods defined in the class, LawyerVerificationService, which implemented the ILaywerVerificationService interface. After webscraping in the helper functions, the method will return true if and only if email matches the inputted email, if their occupation on WSBA is set to lawyer, and if they are considered to be eligible to practice law on WSBA.
@@ -145,6 +151,14 @@ if they are validated to perform lawyer duties. It scrapes the [WSBA](https://ww
 ***
 ### ILibraryService
 > This service provides access to queries on the Library entities via dependency injection. All methods are GET where they will return a single or IEnumerable type of Library.
+```C#
+public IEnumerable<Library> GetAllLibraries();
+public async Task<IEnumerable<Library>> GetAllLibrariesWithLawyers();
+public async Task<IEnumerable<Library>> GetAllLibrariesForVeteranAsync(string veteranId);
+public async Task<IEnumerable<Library>> GetAllLibrariesWithLawyers();
+public async Task<Library> FindLibraryByIdAsync(long id);
+public Task<IEnumerable<Library>> FindLibrariesByNameAsync(string name);
+```
 
 ### GetAllLibraries()
 > Returns all libraries as a IEnumerable<Library> within the Library Entity.
