@@ -147,4 +147,7 @@ if they are validated to perform lawyer duties. It scrapes the [WSBA](https://ww
 > This service provides access to queries on the Library entities via dependency injection. All methods are GET where they will return a single or IEnumerable type of Library.
 
 ### GetAllLibraries()
-> 
+> Returns all libraries as a IEnumerable<Library> within the Library Entity.
+
+### GetAllLibariesWithLawyers()
+> Returns all libraries where at least one Lawyer has associated themselves with as a IEnumerable<Library>. This is accomplished by getting a distinct List of Library IDs that is in the LawyerLibraryJunction and joining it to Libraries on ids.
