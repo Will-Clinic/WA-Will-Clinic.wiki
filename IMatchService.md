@@ -4,7 +4,7 @@ Table Of Contents
 <br/>
 
 ***
-### IMatchService
+###IMatchService
 > This service matches a lawyer with a veteran. It uses dependency injection look for a established matches and displays them on the lawyer and veteran Razor Pages.
 <br/>
 #### IsInQueue()
