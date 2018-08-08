@@ -93,6 +93,7 @@ For this application our variables are:
 
 <br/>
 
+***
 ### Startup.cs
 
 We also take advantage of user secrets to ensure that any sensitive data that can't live within the vault is secured on our application and within the deployed app settings. We are not calling our user secrets within the Startup.cs file however, we build it as a configuration within the Program.cs. So your configuration constructor will be bare:
@@ -130,6 +131,7 @@ Otherwise you could utilize and appsettings.json to store your localdb connectio
 
 <br/>
 
+***
 ### Program.cs
 
 This is where a lot of the differences will show up. First will be the packages at the top of the program which make the following functionality possible:
@@ -138,3 +140,59 @@ using Microsoft.Azure.KeyVault;
 using Microsoft.Azure.Services.AppAuthentication;
 ```
 
+<br/>
+
+Below in our program file we have created a method that will be our webhost builder but also build all of our configurations within the application. We will break down each snippet bit by bit within our method.
+
+In our string of method calls, we come across a `.ConfigureAppConfigurations((ctx, builder) =>`. This is the start of our application configurations. We are giving it a context (ctx) and a builder as our input variables. We currently do not use our ctx but it is set up if we were to expand upon our configurations.
+
+First, we need to bring in our secrets. Depending on how you choose to approach this, you could use either User Secrets or an appsettings.json file with some tweaking but the principle is still the same: Bring in the file that stores the secrets and then build that into our configurations so we can access these key/value pairs:
+
+```c#
+       builder.AddUserSecrets<Startup>().Build();
+       var config = builder.Build();
+```
+
+<br/>
+
+This has successfully brought in the secrets.json file and added it's key/value pairs to our configuration. In this case, we are storing our Azure Key Vault URI so we can make a request to Azure through a RESTful means. We now are going to check if the key (for the application it will be config["AzureKeyVaultEndPoint"]) actually has value. This serves a few purposes but the immediate reason is while debugging, you can step through the application and see if the secrets.json is actually getting built into the application:
+
+```c#
+if (!string.IsNullOrEmpty(config["AzureKeyVaultEndPoint"]))
+   {
+        var azureServiceTokenProvider = new AzureServiceTokenProvider();
+        var keyVaultClient = new KeyVaultClient(
+            new KeyVaultClient.AuthenticationCallback(
+                azureServiceTokenProvider.KeyVaultTokenCallback));
+        builder.AddAzureKeyVault(
+               config["AzureKeyVaultEndPoint"], keyVaultClient, new DefaultKeyVaultSecretManager());
+   }
+```
+
+<br/>
+
+In the next line of code we are now going to grab our Azure Service Token Provider. This is opening up the gate for us to connect to all of the Azure Services. Below that, we are beginning our process to create our connection directly to our Azure Key Vault. This will use our azureServiceTokenProvider as a way to validate our account is actually tied to the azure system.
+
+Now after all of our authentication checks, we are going to add the Azure Key Vault to our configurations by passing in our config["AzureKeyVaultEndPoint"], keyVaultClient, and then instantiating a new DefaultKeyVaultSecretManager. When you connect all of this together your setup looks like this:
+
+```c#
+public static IWebHostBuilder CreateWebHostBuilder(string[] args) =>
+       WebHost.CreateDefaultBuilder(args)
+       .ConfigureAppConfiguration((ctx, builder) =>
+        {
+
+            builder.AddUserSecrets<Startup>().Build();
+            var config = builder.Build();
+
+            if (!string.IsNullOrEmpty(config["AzureKeyVaultEndPoint"]))
+            {
+                var azureServiceTokenProvider = new AzureServiceTokenProvider();
+                var keyVaultClient = new KeyVaultClient(
+                    new KeyVaultClient.AuthenticationCallback(
+                        azureServiceTokenProvider.KeyVaultTokenCallback));
+                builder.AddAzureKeyVault(
+                       config["AzureKeyVaultEndPoint"], keyVaultClient, new DefaultKeyVaultSecretManager());
+            }
+          })
+         .UseStartup<Startup>();
+```
