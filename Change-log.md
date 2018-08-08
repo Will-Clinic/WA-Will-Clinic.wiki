@@ -9,6 +9,7 @@ Hot Fixes:
 
 Major Updates:
 * Updated from 2.0 to 2.1.2 to prepare for deprecation
+* Re-implemented Azure Key Vaults and included documentation with application breakdown and quick tutorial
 
 <br/>
 
