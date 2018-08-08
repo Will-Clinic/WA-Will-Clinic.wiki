@@ -80,3 +80,32 @@ Now you will want to find your Azure Key Vault within your portal and select Acc
 
 Now that we've shown how to create a vault and store secrets, let's go over how this is actually implemented within the WA Will Clinic Application. Again the implementation follows the previously linked documentation pretty closely with some adjustments to also utilize the power of user secrets and dealing with a secret that requires special characters.
 
+For this application our variables are:
+
+* Vault Name - WAWillClinicVault
+* Resource group - WaWillClinicResourceGroup
+* Secrets - 
+  * SendGridAPIKey
+  * ProductionConnection
+  * DefaultConnection
+
+We also take advantage of user secrets to ensure that any sensitive data that can't live within the vault is secured on our application and within the deployed app settings. We are not calling our user secrets within the Startup.cs file however, we build it as a configuration within the Program.cs. So your configuration constructor will be bare:
+
+```C#
+        public Startup(IConfiguration configuration)
+        {
+            Configuration = configuration;
+        }
+```
+
+Since we do store our SQL connection strings within the vault we can put what would normally be a User Secret tag in the same spot, making our connection looking exactly like a normal connection:
+
+```C#
+       services.AddDbContext<ApplicationDbContext>(options =>
+               options.UseSqlServer(Configuration["ProductionConnection"]));
+```
+
+This changes a bit when it comes to our development db connection string as this has special characters. As noted in the tutorial, Azure Key Vaults currently doesn't support or at least, allow, special characters to directly be in a secret's value. It will be escaped within the vault which makes things like a development connection string difficult to store as it is build like so:
+```
+"Server=(localdb)\\MSSQLLocalDB;Database=WillClincTest;Trusted_Connection=True;MultipleActiveResultSets=true"
+```
