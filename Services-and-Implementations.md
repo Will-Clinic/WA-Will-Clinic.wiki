@@ -182,8 +182,21 @@ public Task<IEnumerable<Library>> FindLibrariesByNameAsync(string name);
 
 ***
 ### IMatchService
-> This service matches a lawyer with a veteran. It uses dependency injection look for a established matches and displays them on the lawyer and veteran Razor Pages.
-
+> This service matches a lawyer with a veteran. It uses dependency injection to look for established matches and display them on the lawyer and veteran Razor Pages.
+```C#
+        bool IsInQueue();
+        bool IsMatched();
+        bool HasCompletedForm();
+        bool IsVerified();
+        VeteranQueue GetQueueItem();
+        Task<VeteranLawyerMatch> GetMatchAsync();
+        List<LawyerAvailability> GetLawyerAvailability(string lawyerId);
+        Task<List<VeteranLawyerMatch>> GetMatchesAsync();
+        void AddtoQueue(string userId);
+        void FindVeteran();
+        void AcceptTimeSlot(int timeId);
+        VeteranIntakeForm GetForm(int matchId);
+```
 #### IsInQueue()
 > This method determines whether a veteran is in the queue to be matched with a lawyer. It grabs the logged in veteran's user info and searches VeteranQueue table to see if the veteran is in it. If found, the method returns true. Otherwise, it returns false.
 
