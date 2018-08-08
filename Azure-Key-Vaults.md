@@ -21,3 +21,62 @@ If you don't already have a specific resource group created, you can also use th
 az group create --name "NameOfResourceGroup" --location "Westus2"
 ```
 If you don't know which location, you can leave it blank and it will give you the list of possible locations. Then you can press the `up-arrow` key and fill in the blank. For this, we have chosen to use West US 2 since that is a server grouping close to us. 
+
+<br />
+
+***
+### Create a Vault and Secrets
+
+After logging in and creating a resource group (if you choose to create one), now you can create a vault to store your secrets. When creating a vault, you need to supply a name for the vault, resource group and location. So it's very similar to creating the resource group as shown above:
+```
+az keyvault create --name "NameOfVault" --resource-group "NameOfResourceGroup" --location "Westus2"
+```
+
+After this command, you should start to see some output in your Powershell. You will see a vault name, in this example our vault is currently named `NameOfVault` as well as our vault uri. This uri is `https://NameOfVault.vault.azure.net/` and is important as this is required for applications through REST to use this.
+
+Now lets create a secret
+
+You can store things like connection strings to databases or other sensitive information for your application but you need to still be able to access it. 
+
+>Note: As of writing this, special characters tend to have issues so you should avoid using them within your secrets. You can create some workarounds if you must and we will show an example with this application's break down at the end of this setup
+
+Setting up secrets follows a very similar command to the previous ones. We need to supply the vault we wish to use, set a secret name and then set the value of that secret:
+```
+az keyvault secret set --vault-name "NameOfVault" --name "NameOfSecret" --value "SecretValue"
+```
+So now our current vault [NameOfVault] has a secret [NameOfSecret] and a value [SecretValue]. You can verify this with the following command:
+```
+az keyvault secret show --name "NameOfSecret" --vault-name "NameOfVault"
+```
+This will show you a bunch of information regarding the secret if it was created successfully. 
+
+<br/>
+
+***
+### Needed NuGet Packages
+
+This assumes already that you have an application and we will be showing a code example with our implementation so we are skipping ahead a bit from the Microsoft tutorial. To incorporate the use of Azure Key Vault, you will need to install these two nuget packages:
+
+* Microsoft.Azure.Services.AppAuthentication
+* Microsoft.Azure.KeyVault
+
+These provide us the functionality needed to get the requested information from the supplied endpoint. After it is implemented and deployed, your application is going to give a 502 error and that is because the identity rights of the application have not been set.
+
+<br/>
+
+***
+
+### Managed Service Identity
+
+This is a nifty feature within Azure and allows your application to communicate to other Azure services and is secure as it is built in. The easiest way to approach this is to navigate to your azure portal and find your application. Click on it to get an overview and then navigate to the section labeled settings and then look for the selection of Managed Service Identity. If it is not, turn it on and then save your changes.
+
+Now you will want to find your Azure Key Vault within your portal and select Access Policies. You'll want to Add New in the Secret permissions and then select Get and List. After, you'll want to Select a Principle and find your web application that you wish to grant that access too. Select okay and make sure you save your changes. Now when you go to your web application, your 500 error should no longer exist and you should be up and running.
+
+<br/>
+
+***
+
+### Will Clinic Azure Key Vault Breakdown
+
+Now that we've shown how to create a vault and store secrets, let's go over how this is actually implemented within the WA Will Clinic Application. Again the implementation follows the previously linked documentation pretty closely with some adjustments to also utilize the power of user secrets and dealing with a secret that requires special characters.
+
