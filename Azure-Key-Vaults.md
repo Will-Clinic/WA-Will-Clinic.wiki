@@ -6,6 +6,8 @@ As of writing this, there are two ways to that you can implement the following a
 
 The steps are the same regardless of which interface you choose to use. If you want to follow exactly with this tutorial, you will need to download the [the latest Azure CLI](https://docs.microsoft.com/en-us/cli/azure/install-azure-cli?view=azure-cli-latest) for Powershell. 
 
+All users should download the Azure CLI as this will make logging into the specific vault easier for each machine.
+
 <br/>
 
 ***
