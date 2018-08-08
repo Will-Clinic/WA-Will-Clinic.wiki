@@ -160,3 +160,15 @@ if they are validated to perform lawyer duties. It scrapes the [WSBA](https://ww
 
 #### IsMatched()
 > This method determines whether a logged in lawyer or veteran is matched. It detects whether the user is a lawyer or veteran and then searches for their ID in the VeteranLawyerMatches table. A match returns true, and no match returns false.
+
+#### AddToQueue()
+> This method adds a veteran to the VeteranQueue table if they have not already been placed in the queue or matched. There is no return value. It is unknown whether this method is actually be used because it contains a obsolete VeteranQueue class.
+
+#### FindVeteran()
+> This method finds a veteran from the VeteranQueue table. It then creates a VeteranLawyerMatch object and adds it to the database. The veteran is then removed from the VeteranQueue table. Like AddToQueue(), this method is using an obsolete VeteranQueue class, so it's possible it isn't being used.
+
+#### GetMatchesAsync()
+> This method returns a list of veterans who are matched with a currently logged in lawyer. The veteran information is grabbed from the VeteranLawyerMatch table and added to a list which is then returned. The intake form of each veteran is also added to each match for the lawyer to view.
+
+#### GetMatchAsync()
+> This method returns a lawyer that has matched with the veteran who is currently logged in. Lawyer information is retrieved from the VeteranLawyerMatch table.
