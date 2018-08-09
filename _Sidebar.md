@@ -1,7 +1,7 @@
 ### [Will Clinic Wiki](https://github.com/Will-Clinic/WA-Will-Clinic/wiki)
 
 * [Services and Implementations](https://github.com/Will-Clinic/WA-Will-Clinic/wiki/Services-and-Implementations)
-  1. [IEmailSender](https://github.com/Will-Clinic/WA-Will-Clinic/wiki/Services-and-Implementations/#iemailsender)
+  1. [IEmailSender](https://github.com/Will-Clinic/WA-Will-Clinic/wiki/IEmailSender)
   2. [ILawyerService](https://github.com/Will-Clinic/WA-Will-Clinic/wiki/ILawyerService)
   3. [ILawyerVerification](https://github.com/Will-Clinic/WA-Will-Clinic/wiki/ILawyerVerificationService)
   4. [ILibrarySevice](https://github.com/Will-Clinic/WA-Will-Clinic/wiki/ILibraryService)
