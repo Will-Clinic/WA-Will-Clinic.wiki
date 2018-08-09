@@ -15,4 +15,4 @@ The sidebar will have direct links to the specific breaks and also give a hint a
 
 Above we have our service (interface) which is the ILawyerService and then the implementation (model) which is the LawyerService. This is to help speed up the need to skim through to specific implementations. 
 
-Each page will have a home landing page with specific table of contents links to their respective pages as well.
+Each page will have a home landing page with specific table of contents links to their respective pages as well. Tutorial specific pages will be located towards the bottom of the side bar which will include both a walk through on how to set up that particular service as well as the breakdown of how it is working within this application
