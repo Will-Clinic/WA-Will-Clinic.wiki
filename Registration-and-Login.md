@@ -14,7 +14,8 @@ Registration is under Pages folder, Accounts folder and handled according to eac
 > `OnPostAsync()` - If the ModelState is not valid return the Page. Else, assign the UserName as the inputted Email and create a new user. If successful, generates a EmailConfirmationToken that will be included in the verify link attahed to the confirmation email. The verify link will also include the newly created UserID and SelectedUserType.
 The email is then constructed and sent with IEmailSender, a dependency injection for SendGrid API. If the email was successfully sent, redirects the page to `EmailVerificationSent` page.
 
-###
+### EmailConfirmed.cshtml.cs
+> `OnGet(string id, string code, string SelectedUserType)` - 
 
 ## Login
 Login is handled in the AccountController in the Controllers folder with appropriate views within the Views folder. 
