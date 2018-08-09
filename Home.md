@@ -14,3 +14,5 @@ The sidebar will have direct links to the specific breaks and also give a hint a
 >    * LawyerService
 
 Above we have our service (interface) which is the ILawyerService and then the implementation (model) which is the LawyerService. This is to help speed up the need to skim through to specific implementations. 
+
+Each page will have a home landing page with specific table of contents links to their respective pages as well.
