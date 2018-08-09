@@ -15,7 +15,12 @@ Registration is under Pages folder, Accounts folder and handled according to eac
 The email is then constructed and sent with IEmailSender, a dependency injection for SendGrid API. If the email was successfully sent, redirects the page to `EmailVerificationSent` page.
 
 ### EmailConfirmed.cshtml.cs
-> `OnGet(string id, string code, string SelectedUserType)` - 
+> `OnGet(string id, string code, string SelectedUserType)` - All of the inputs for this method is grabbed through the query on the URL that was given to the user in their email confirmation. It first checks the `EmailConfirmationToken code` And if not empty or null will reassign the email confirmation on the user as true. Then it adds the `FullName` And `email` Claims as they are needed for all users. Finally it checks the `UserSelectedType` If the type is `Lawyer` The page is redirected to `/Accounts/EmailConfirmation`
+If the type is Veteran, the veteran role will be assigned, logged in and return the email confirmed page. If at any point there is an exception, the problem will be logged. 
+
+### EmailConfirmation.cshtml.cs
+> `OnGet()` - returns a page with a form for the Lawyer to enter information to verify their credentials
+> `OnPost` - verifies the inputted data with WBSA using web scrapper. If the data matches that on the site, the role is assigned to the user.
 
 ## Login
 Login is handled in the AccountController in the Controllers folder with appropriate views within the Views folder. 
