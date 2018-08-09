@@ -1,14 +1,10 @@
 # Veteran Intake Form Implementation
-This page provides detail creating the veteran intake form process. 
-
-
-## Implementations
 
 This documentation covers major process to create the veteran intake form. Some of the important methods and files will be addressed to help understand the implementation.
 
-### VeteranIntakeFormController.cs
+## **VeteranIntakeFormController.cs**
 
-#### Overall Process
+### Overall Process
 When veteran enters the form dashboard page `Index/Veteran`, user will have options to create a new application, continue filling out the form, or view completed form. Only certain links will be displayed based on the progress with the form.
 
 1. Creating a Form
@@ -20,7 +16,7 @@ When a veteran 'Save and Exit's while creating a form, the form will be saved as
 3. View Completed Form
 Once form is completed, veteran has options to edit, view, delete the form. **These methods are not fully implemented at this time.**
 
-#### GoToStep
+### GoToStep
 This method acts as a router. During the 8 step process, each methods are calling this methods to redirect one page to another.
 
 ```c#
@@ -39,9 +35,9 @@ This method acts as a router. During the 8 step process, each methods are callin
         }
 ```
 
-#### CreateStep 1 ~ 8
-Each CreateStep have its own ViewModel. New IntakeFormViewModels gets pushed out to View pages to obtain answers for each questions. Each required questions/properties within the ViewModels are not annotated as 'required' at this time, so that users are free to 'Save & Exit' at any stage of this process without filling out the required questions.
-- Throughout both Get and Post methods, `CurrentStep` is being reassigned to keep track of last page user is on in case user quits out of page. 
+### CreateStep1 - CreateStep8
+Each CreateStep methods utilizes its own ViewModels (also 1 through 8). New IntakeFormViewModel gets injected out to View pages to bind its properties, which are answers to questionnairs. Each required questions/properties within the ViewModels are not annotated as 'required' at this time, so that users are free to 'Save & Exit' at any stage of this process without filling out the required questions.
+- Throughout both Get and Post methods, `CurrentStep` property is being reassigned to keep track of last page user is on in case user quits out of page. 
 
 ```c#
         [HttpGet]
@@ -67,19 +63,18 @@ Each CreateStep have its own ViewModel. New IntakeFormViewModels gets pushed out
 
             return View(ifvm);
         }
-
-                return RedirectToAction(nameof(GoToStep), new { step = currentForm.CurrentStep });
+            return RedirectToAction(nameof(GoToStep), new { step = currentForm.CurrentStep });
 
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> CreateStep1([Bind("FullLegalName,Address,PhoneNumber,Exit")] IntakeFormViewModel1 intakeFormViewModel)
+        public async Task<IActionResult> CreateStep1([Bind("FullLegalName,Address,PhoneNumber,Exit")] IntakeFormViewModel1 
+                                                      intakeFormViewModel)
         {
             VeteranIntakeForm currentForm = _context.VeteranIntakeForms.FirstOrDefault(form =>
                 form.VeteranApplicationUserId == _userManager.GetUserId(User) &&
                 form.IsCompleted == null
             );
-
             currentForm.TimeStamp = DateTime.Now;
 
             currentForm.FullLegalName = intakeFormViewModel.FullLegalName;
@@ -99,8 +94,26 @@ Each CreateStep have its own ViewModel. New IntakeFormViewModels gets pushed out
             return RedirectToAction(nameof(GoToStep), new { step = currentForm.CurrentStep });
         }
 ```
-Once `Post` method gets called, all of users answers inside the ViewModel gets gets assigned to an `VeteranIntakeForm` class and saves onto the database. This is the object that will hold all of the form answers and eventually will be used to create the official Documentation.
-At the end of Post, it gets redirect to GoToStep method with the parameter of next step integer.
+Once `Post` method gets called, all of users answers attached to the ViewModel gets gets reassigned to an `VeteranIntakeForm` object and saves onto the database. This is the object that will hold all of the form answers and eventually will be used to create the official Documentation.
 
-### IntakeFormViewModel.cs
+`if (intakeFormViewModel.Exit != null)` this condition will trigger when veteran 'Save & Exit' in the middle of process.
+
+
+## **IntakeFormViewModel.cs**
+
+This class is the only object that gets saved onto the database that contains all of the answers to questionnaires. When veterans fill-out the form on the html, those answers will be held and transferred to the POST method inside the ViewModel and gets reassigned to this IntakeFormViewModel. Then it will Update/SaveAsync to the database. Along with the questionnaire properties, these are the other properties that are assigned:
+```c#
+        public int ID { get; set; }
+        public string VeteranApplicationUserId { get; set; }
+        public Veteran Veteran { get; set; }
+        public byte CurrentStep { get; set; }
+        public DateTime TimeStamp { get; set; }
+        public bool? IsCompleted { get; set; }
+        public bool? IsNotarized { get; set; }
+        public byte? SavedStep { get; set; }
+```
+
+`Veteran` property is a FK to hold One-to-Many connections with Veteran class (Core version 2.0 implementation).
+
+## IntakeFormViewModel0 ~ IntakeFormViewModelMaster
 
