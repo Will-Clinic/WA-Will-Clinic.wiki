@@ -5,7 +5,7 @@
   2. [ILawyerService](https://github.com/Will-Clinic/WA-Will-Clinic/wiki/ILawyerService)
   3. [ILawyerVerification](https://github.com/Will-Clinic/WA-Will-Clinic/wiki/ILawyerVerificationService)
   4. [ILibrarySevice](https://github.com/Will-Clinic/WA-Will-Clinic/wiki/ILibraryService)
-  5. [IMatchService](https://github.com/Will-Clinic/WA-Will-Clinic/wiki/Services-and-Implementations#imatchservice)
+  5. [IMatchService](https://github.com/Will-Clinic/WA-Will-Clinic/wiki/IMatchService)
 * [Azure Key Vault](https://github.com/Will-Clinic/WA-Will-Clinic/wiki/Azure-Key-Vaults)
    1. [Get Started](https://github.com/Will-Clinic/WA-Will-Clinic/wiki/Azure-Key-Vaults/#getting-started)
    2. [Create](https://github.com/Will-Clinic/WA-Will-Clinic/wiki/Azure-Key-Vaults/#create-a-vault-and-secrets)
