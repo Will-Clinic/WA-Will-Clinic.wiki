@@ -52,11 +52,41 @@ await _userManager.AddClaimsAsync(user, claims);
 ### LawyerVerification.cshtml.cs
 > `OnGet()` - Returns the Page with a form
 
-> `OnPostAsync()` - tries to find a user using the re-entered email. If the user is null or the ModelState is not valid, the web scrapper fails to identify, or the email has not been confirmed it will return the page again. Else, the user is given the `Lawyer` role and a new Lawyer object is instantiated with the entered information and saved to the Lawyer database.
+> `OnPostAsync()` - tries to find a user using the re-entered email. If the user is null or the ModelState is not valid, the web scrapper fails to identify, or the email has not been confirmed it will return the page again. Else, the user is given the `Lawyer` role and a new Lawyer object is instantiated with the entered information and saved to the Lawyers table.
 ```c#
 if (await _verificationService.IsValidLawyerAsync(BarNumber, Email) && user.EmailConfirmed)
 ```
-> This if statement must return true in order for the role to be assigned. For more information on the LawyerVerificationService refer [here]()
+> This if statement must return true in order for the role to be assigned. For more information on the LawyerVerificationService refer [here](https://github.com/Will-Clinic/WA-Will-Clinic/wiki/ILawyerVerificationService). If the Lawyer was successfully saved, redirects the page to `/Accounts/EmailConfirmed`.
+
+### EmailConfirmed.cshtml
+Note: This only has a front facing page, and does not have logic behind it
+> A page with a login anchor tag. This page is redirected to when the Lawyer or the Veteran has successfully been added as roles to the user. 
+
+### EmailVerificationSent.cshtml
+Note: This only has a front facing page, and does not have logic behind it
+> A page to let the user know an email have been sent. The confirmation email is necessary to access all of the functionality of the application.
 
 ## Login
-Login is handled in the AccountController in the Controllers folder with appropriate views within the Views folder. 
+Note: There are Actions within this Controller that has not been fully implemented. 
+> Login is handled in the AccountController in the Controllers folder with appropriate views within the Views folder.
+
+### Login Action
+> `public async Task<IActionResult> Login(string returnUrl = null)` - The HTTPGET, returns the view.
+
+> `public async Task<IActionResult> Login(LoginViewModel model, string returnUrl = null)` - The HTTPPOST, intakes the LoginViewModel that was filled by the user. With appropriate information, logs the user in.
+
+### Logout
+> Signs the user out.
+
+The following actions are implemented but never called within the application.
+### LoginWith2fs
+### LoginWithRecoveryCode
+### Lockout
+### ExternalLogin
+### ExternalLoginCallback
+### ExternalLoginConfirmation
+### ForgotPassword
+### ForgotPasswordConfirmation
+### Reset Password
+### ResetPasswordConfirmation
+### AccessDenied
