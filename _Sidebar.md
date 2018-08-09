@@ -3,7 +3,7 @@
 * [Services and Implementations](https://github.com/Will-Clinic/WA-Will-Clinic/wiki/Services-and-Implementations)
   1. [IEmailSender](https://github.com/Will-Clinic/WA-Will-Clinic/wiki/Services-and-Implementations/#iemailsender)
   2. [ILawyerService](https://github.com/Will-Clinic/WA-Will-Clinic/wiki/ILawyerService)
-  3. [ILawyerVerification](https://github.com/Will-Clinic/WA-Will-Clinic/wiki/Services-and-Implementations#ilawyerverificationservice)
+  3. [ILawyerVerification](https://github.com/Will-Clinic/WA-Will-Clinic/wiki/ILawyerVerificationService)
   4. [ILibrarySevice](https://github.com/Will-Clinic/WA-Will-Clinic/wiki/Services-and-Implementations#ilibraryservice)
   5. [IMatchService](https://github.com/Will-Clinic/WA-Will-Clinic/wiki/Services-and-Implementations#imatchservice)
 * [Azure Key Vault](https://github.com/Will-Clinic/WA-Will-Clinic/wiki/Azure-Key-Vaults)
