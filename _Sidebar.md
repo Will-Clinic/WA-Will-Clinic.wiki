@@ -14,7 +14,7 @@
    5. [Breakdown](https://github.com/Will-Clinic/WA-Will-Clinic/wiki/Azure-Key-Vaults/#will-clinic-azure-key-vault-breakdown)
       * [Startup](https://github.com/Will-Clinic/WA-Will-Clinic/wiki/Azure-Key-Vaults/#startupcs)
       * [Program](https://github.com/Will-Clinic/WA-Will-Clinic/wiki/Azure-Key-Vaults/#programcs)
-* [Veteran Intake Form Implementation](https://github.com/Will-Clinic/WA-Will-Clinic/wiki/Veteran-Intake-Form)
+* [Veteran Intake Form](https://github.com/Will-Clinic/WA-Will-Clinic/wiki/Veteran-Intake-Form)
 * [Change Log](https://github.com/Will-Clinic/WA-Will-Clinic/wiki/Change-log)
   * [v1.3.0](https://github.com/Will-Clinic/WA-Will-Clinic/wiki/Change-log/#iteration3)
   * [v1.2.0](https://github.com/Will-Clinic/WA-Will-Clinic/wiki/Change-log/#iteration2)
