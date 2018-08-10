@@ -20,6 +20,7 @@
 > Previous iterations have noted that this class is obsolete and that veteran queueing should be handled through timestamps found in the VeteranLibraryJunction table. It appears that this application is still relying on this class in the RequestLawyerViewComponent.cs file. IMatchService also uses this class. Refactor before removing.
 
 <hr/>
+
 ## Testing
 
 There appear to be many test files that are either empty or do not actually have asserts in the test methods. Consider heavily investing into testing during future iterations.
