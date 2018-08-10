@@ -14,7 +14,7 @@
 ## Models
 
 ### LawyerAvailability.cs
-> Previous iterations have noted that this class is obsolete and that a lawyer's availability should be established through LawyerLibraryJunction and LawyerSchedule. Iteration 3 has tried commenting out any references to LawyerAvailability and running the application, but appears to still be necessary. 
+> Previous iterations have noted that this class is obsolete and that a lawyer's availability should be established through LawyerLibraryJunction and LawyerSchedule. Iteration 3 has tried commenting out any references to LawyerAvailability and running the application, but appears to still be necessary. Refactor before removing.
 
 ### VeteranQueue.cs
 > Previous iterations have noted that this class is obsolete and that veteran queueing should be handled through timestamps found in the VeteranLibraryJunction table. It appears that this application is still relying on this class in the RequestLawyerViewComponent.cs file. IMatchService also uses this class. Refactor before removing.
