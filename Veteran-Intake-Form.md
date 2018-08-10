@@ -1,7 +1,7 @@
 # Veteran Intake Form Implementation
 
 ### Summary
-When user starts the process of creating a form, `VeteranIntakeForm.cs` class is created and assigns to the veteran, and saves onto the database. As veteran continues with the process, in each steps of the process, `IntakeFormViewModels.cs` gets utilized to hold veterans input answers from `CreateStep.cshtml` views and reassigns to `VeteranIntakeForm`. When last page of `CreateStep.cshtml` appears, which acts as a summery page, all of the information from saved `IntakeFormViewModel.cs` gets reassigns to `IntakeFormViewModelMaster.cs` for validating purpose. During this process, veterans are required to go back to intake form process for any missing answers. Once form completed, veteran will be able to view, edit, delete, or create will document. 
+When a veteran starts the process of creating the form, `VeteranIntakeForm.cs` is created, and assigns to the veteran, and saves onto the database. As veteran continues with the process, in each steps of the process, `IntakeFormViewModels.cs` gets utilized to hold veterans input answers from `CreateStep.cshtml` views and reassigns to `VeteranIntakeForm`. When `CreateStep8.cshtml` gets displayed, summery page, all of the information from `IntakeFormViewModel.cs` gets reassigned to `IntakeFormViewModelMaster.cs` for validating purpose. During this process, veterans are required to go back to intake form process for any missing answers. Once form completed, veteran will be able to view, edit, delete, or create will document. 
 
 ## **VeteranIntakeFormController.cs**
 
