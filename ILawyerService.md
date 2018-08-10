@@ -74,7 +74,15 @@ These are implemented within the LawyerService model. This where a majority of t
 
 > This method is used to perform CRUD operations on the many-to-many relationships between a specific lawyer and specific library. This takes in the parameters of type string lawyerId and IEnumerable< long > libraryIds. Based off of the incoming libraryIds and lawyerId, a call is made to the database to get the existing relationships stored in currentLibraryIds. After, the libraryIds are then iterated through except those that exist within the currentLibraryIds and a new LawyerLibraryJunction is added per libraryId. 
 
-> After this call, The method iterates through the currentLibraryIds except those matching the libraryIds and is removing old relationships between the Lawyer and associated Libraries. Following that there is a try-catch block that attempts to save the changes to the database and will return true on success or it will catch the error and log it, returning a false. 
+> After this call, The method iterates through the currentLibraryIds except those matching the libraryIds and is removing old relationships between the Lawyer and associated Libraries. Following that there is a try-catch block that attempts to save the changes to the database and will return true on success or it will catch the error and log it, returning a false.
+
+<br/>
+
+### MatchWithVeteranAsync(string lawyerId, string veteranId, string libraryName)
+
+> This method is used to create a match between a veteran and a lawyer at a given library. This takes in the parameters of type string lawyerId, string veteranId, string libraryName. First with the veteranId, a check is made to see if that specific veteran already has a match. If so, a logged error and false are returned. Another check is in place to see if the requested lawyer or veteran doesnot exist. If that is true, a logged error and false are returned.
+
+> After these checks, a new VeteranLawyerMatch object is created and added using the three incoming parameters to the database. Within a try-catch, the database attempts to save these changes, log the success and return a true. Otherwise it will catch the error, logging it and returning a false.
 
 ### LockOutAsync(string id)
 
