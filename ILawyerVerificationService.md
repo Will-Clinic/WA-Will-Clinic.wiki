@@ -1,4 +1,4 @@
-Note: Bar Code can be called Bar ID, Bar number, or Licence Number as well.They all refer to the same thing.
+Note: Bar Code can be called Bar ID, Bar number, or Licence Number as well. They all refer to the same thing. The API used for web scraping has not been updated in awhile. 
 
 This service is responsible for injecting the dependency for the web scrapper to verify the Lawyer's bar code, email, and 
 if they are validated to perform lawyer duties. It scrapes the [WSBA](https://www.mywsba.org/PersonifyEbusiness/Default.aspx?TabID=1538&Usr_ID=000000009999). It contains one method to be implemented.
