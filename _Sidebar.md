@@ -18,3 +18,4 @@
 * [Change Log](https://github.com/Will-Clinic/WA-Will-Clinic/wiki/Change-log)
   * [v1.3.0](https://github.com/Will-Clinic/WA-Will-Clinic/wiki/Change-log/#iteration3)
   * [v1.2.0](https://github.com/Will-Clinic/WA-Will-Clinic/wiki/Change-log/#iteration2)
+* [Miscellaneous Notes](https://github.com/Will-Clinic/WA-Will-Clinic/wiki/Miscellaneous-Notes)
