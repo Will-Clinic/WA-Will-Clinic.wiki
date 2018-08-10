@@ -1,0 +1,87 @@
+This service allows :
+```c#
+        Task<Veteran> GetVeteranByPrincipalAsync(ClaimsPrincipal principal);
+        Task<bool> MergeLibraryListWithVeteranAsync(string veteranId, IEnumerable<long> libraryIds);
+        Task<IEnumerable<Veteran>> GetPotentialClientsForLawyerAsync(string lawyerId);
+        Task<Veteran> FindVeteranAsync(string id);
+        Task<IEnumerable<VeteranLibraryJunction>> GetVeteranLibraryJunctionsAsync(string veteranId);
+```
+
+These methods are implemented within the VeteranService model, which handles CRUD operations involving veteran users. Refer to the information below for more information on these methods.
+
+<br/>
+
+### GetVeteranByPrincipalAsync(ClaimsPrincipal principal)
+
+>This method is used to find a specific veteran in the database through their ClaimsPrincipal. Due to the authorization nature of Identity this method will get the Veteran based object of the veteran user currently logged in.
+
+<br/>
+
+### MergeLibraryListWithVeteranAsync(string veteranId, IEnumerable<long> libraryIds)
+
+> This method is used to find a Lawyer by a given Claims principle. Inside the method we check to see if Identity has a 
+> lawyer with a given principle. A null is returned if the user given to us by Identity is null otherwise we continue by
+> including the schedules and libraries associated with that user id.
+
+<br/>
+
+### GetSchedulesAsync(string lawyerId)
+
+> This method is how we retrieve schedules based off of a given lawyerId. We use the lawyerId as our parameter to create a
+> list of schedules from the LawyerSchedules table. 
+
+<br/>
+
+### AddScheduleAsync(LawyerSchedule lawyerSchedule)
+
+> This method is used to add a schedule to a specific lawyer. It takes in a paramater of type LawyerSchedule. It first checks if the incoming parameter is null and if it is, it will log the information and return a false. If it passes this check, it will add the changes to the database. There is a try-catch to save the changes to the database in which if it is successful, it will return a true, otherwise it will log the error and return false
+
+<br/>
+
+### UpdateScheduleAsync(LawyerSchedule lawyerSchedule)
+
+> Method that will update the incoming schedule in the database. It takes in a parameter of type LawyerSchedule. The method first checks if the incoming parameter is null or if the requested schedule doesn't exist within the database, it will log an error and return a false. After this check, the method proceeds to update the database with the incoming schedule information. Then in a try-catch block, it will try to save the changes and if it is successful it will return a true or catch and log the error and return a false
+
+<br/>
+
+### DeleteScheduleAsync(LawyerSchedule lawyerSchedule)
+
+> This method is used to removed the specific schedule in the database. It takes in a parameter of type LawyerSchedule. It will first check if the incoming parameter is null or if the requested schedule doesn't exist within the databse, it will log an error and return a false. After this check, it will remove the schedule from the database. Then in a try-catch block, it will attempt to save the changes and on success will return a true or catch and log the error then return false.
+
+<br/>
+
+### AddLibraryToLawyerAsync(string lawyerId, long libraryId)
+
+> Method that adds a specific library to a specific lawyer. It takes in the parameters of type string lawyerId and string libraryId. It first will check if the connection already exists and will return false if it does. After this check, the method proceeds to create a LawyerLibraryJunction with the lawyerId and the libraryId and storing that within the LawyerLibraryJunction table. Then in a try-catch block it tries to save the changes to the database and returns true on success or catches the error and logs it, returning a false.
+
+<br/>
+
+### RemoveLibraryFromLawyerAsync(string lawyerId, long libraryId)
+
+> This method is used to remove a specific library from the associated lawyer id. It takes in the parameters of type string lawyerId and string libraryId. First, the method takes these two parameters to create a LawyerLibraryJunction object named junction. After, junction is checked to see if it is null at which point it will log the error and return false. After this check, it will then remove the requested junction from the database. In a try-catch block, it will try to save the changes and return a true or catch the error and log it, returning a false.
+
+<br/> 
+
+### MergeLibraryListWithLawyerAsync(string lawyerId, IEnumerable< long > libraryIds)
+
+> This method is used to perform CRUD operations on the many-to-many relationships between a specific lawyer and specific library. This takes in the parameters of type string lawyerId and IEnumerable< long > libraryIds. Based off of the incoming libraryIds and lawyerId, a call is made to the database to get the existing relationships stored in currentLibraryIds. After, the libraryIds are then iterated through except those that exist within the currentLibraryIds and a new LawyerLibraryJunction is added per libraryId. 
+
+> After this call, The method iterates through the currentLibraryIds except those matching the libraryIds and is removing old relationships between the Lawyer and associated Libraries. Following that there is a try-catch block that attempts to save the changes to the database and will return true on success or it will catch the error and log it, returning a false. 
+
+### LockOutAsync(string id)
+
+> Currently Not implemented
+
+<br/>
+
+### TryUpdateAsync(Lawyer lawyer)
+
+> Currently Not implemented
+
+<br/>
+
+### VerifyBarStatus(string id)
+
+> Currently Not implemented
+
+<br/>
