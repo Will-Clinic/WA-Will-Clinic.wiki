@@ -23,7 +23,7 @@
 
 ## Testing
 
-There appear to be many test files that are either empty or do not actually have asserts in the test methods. Consider heavily investing into testing during future iterations.
+> There appear to be many test files that are either empty or do not actually have asserts in the test methods. Consider heavily investing into testing during future iterations.
 
 ***
 ## Other
