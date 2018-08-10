@@ -24,3 +24,7 @@
 ## Testing
 
 There appear to be many test files that are either empty or do not actually have asserts in the test methods. Consider heavily investing into testing during future iterations.
+
+***
+## Other
+> Consider reorganization of files. Currently all services are located in the Service file. All of these are Dependency Injection and could be moved to the Models folder and Interface Folders. 
