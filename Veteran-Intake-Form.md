@@ -65,7 +65,11 @@ Each CreateStep methods utilizes its own ViewModels (also 1 through 8). New Inta
             return View(ifvm);
         }
             return RedirectToAction(nameof(GoToStep), new { step = currentForm.CurrentStep });
+```
 
+Once `Post` method gets called, all of users answers attached to the ViewModel gets gets reassigned to an `VeteranIntakeForm` object and saves onto the database. This is the object that will hold all of the form answers and eventually will be used to create the official Documentation.
+
+```c#
 
         [HttpPost]
         [ValidateAntiForgeryToken]
@@ -95,7 +99,6 @@ Each CreateStep methods utilizes its own ViewModels (also 1 through 8). New Inta
             return RedirectToAction(nameof(GoToStep), new { step = currentForm.CurrentStep });
         }
 ```
-Once `Post` method gets called, all of users answers attached to the ViewModel gets gets reassigned to an `VeteranIntakeForm` object and saves onto the database. This is the object that will hold all of the form answers and eventually will be used to create the official Documentation.
 
 `if (intakeFormViewModel.Exit != null)` this condition will be met when veteran 'Save & Exit' in the middle of process.
 
