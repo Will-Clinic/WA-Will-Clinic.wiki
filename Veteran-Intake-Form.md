@@ -1,23 +1,23 @@
 # Veteran Intake Form Implementation
 
-This documentation covers major process to create the veteran intake form. Some of the important methods and files will be addressed to help understand the implementation.
+This page covers process of creating the veteran intake form. Some of the important methods and files will be addressed to help understand the implementation.
 
 ## **VeteranIntakeFormController.cs**
 
 ### Overall Process
-When veteran enters the form dashboard page `Index/Veteran`, user will have options to create a new application, continue filling out the form, or view completed form. Only certain links will be displayed based on the progress with the form.
+When veteran enters the form dashboard page `Veteran/Index`, user will have options to create a new application, continue filling out the form, or view completed form. Only certain links will be displayed based on the progress with the form.
 
 1. Creating a Form
-Process of completing the form is divided into 8 different Views. Each Views display different list of questions that veterans are required to answer. At the end of process (step 8), that is where the validation will occur checks if all of the required questions have been answered. If not, user will not be able to complete the process.
+Filling out the form process is divided into 8 different Views. Each Views display different list of questions that veterans are required to answer. At the end of process in the summary page (step 8), that is where the validation will conduct checks if all of the required questions have been answered. If not, user will not be able to complete the process.
 
-2. Continue Filling out the Form
-When a veteran 'Save and Exit's while creating a form, the form will be saved as the state of where it was left off. Veteran will be able to go straight back to where he/she left off with the process. If veteran desires to start fresh, forms can be deleted. 
+2. Continue filling out the Form
+When a veteran 'Save and Exit's while creating a form, the form will be saved in the state of where it was left off. Veteran will be able to go straight back to where he/she left off with the process. If veteran desires to start fresh, forms can be deleted. 
 
 3. View Completed Form
-Once form is completed, veteran has options to edit, view, delete the form. **These methods are not fully implemented at this time.**
+Once form is completed, veteran has options to view detail, edit, delete, and create will. Detail view list out the answers veteran filled out. Edit view allows veterans to go back and edit the answers to questions(**Not been implemented yet**). Create will displays the official Will documentation with form information.
 
 ### GoToStep
-This method acts as a router. During the 8 step process, each methods are calling this methods to redirect one page to another.
+This method acts as a router. During the 8 step process, each createstep methods are calling this methods to redirect one page to another.
 
 ```c#
         [HttpGet]
@@ -96,24 +96,14 @@ Each CreateStep methods utilizes its own ViewModels (also 1 through 8). New Inta
 ```
 Once `Post` method gets called, all of users answers attached to the ViewModel gets gets reassigned to an `VeteranIntakeForm` object and saves onto the database. This is the object that will hold all of the form answers and eventually will be used to create the official Documentation.
 
-`if (intakeFormViewModel.Exit != null)` this condition will trigger when veteran 'Save & Exit' in the middle of process.
+`if (intakeFormViewModel.Exit != null)` this condition will be met when veteran 'Save & Exit' in the middle of process.
 
 
 ## **IntakeFormViewModel.cs**
 
-This class is the only object that gets saved onto the database that contains all of the answers to questionnaires. When veterans fill-out the form on the html, those answers will be held and transferred to the POST method inside the ViewModel and gets reassigned to this IntakeFormViewModel. Then it will Update/SaveAsync to the database. Along with the questionnaire properties, these are the other properties that are assigned:
-```c#
-        public int ID { get; set; }
-        public string VeteranApplicationUserId { get; set; }
-        public Veteran Veteran { get; set; }
-        public byte CurrentStep { get; set; }
-        public DateTime TimeStamp { get; set; }
-        public bool? IsCompleted { get; set; }
-        public bool? IsNotarized { get; set; }
-        public byte? SavedStep { get; set; }
-```
+This class gets saved onto the database with all of the answers to form questionnaires. When veterans fill-out the form in the view, those answers will be held and transferred to the POST method with the `IntakeFormViewModel` and gets reassigned to this `IntakeFormViewModel`. Then it will Update/SaveAsync to the database.
+`Veteran` property is a Foreign-Key to hold One-to-Many connections with Veteran class (Core version 2.0 implementation).
 
-`Veteran` property is a FK to hold One-to-Many connections with Veteran class (Core version 2.0 implementation).
+## IntakeFormViewModel0.cs ~ IntakeFormViewModelMaster.cs
 
-## IntakeFormViewModel0 ~ IntakeFormViewModelMaster
-
+These viewmodel classes are used in the view files. IntakeFormViewModel0 ~ IntakeFormViewModel7 holds different list of questions that are used in the first 7 views of form process. Once user inputs answers in the view page, data in these viewmodels gets reassigned to `VeteranIntakeForm` in the POST methods and saves into database. `IntakeFormViewModelMaster` is being used in the `CreateStep8`, where all filled answers in the `VeteranIntakeForm` 
