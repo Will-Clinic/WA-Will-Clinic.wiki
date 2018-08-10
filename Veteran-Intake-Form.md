@@ -1,10 +1,11 @@
 # Veteran Intake Form Implementation
 
-This page covers process of creating the veteran intake form. Some of the important methods and files will be addressed to help understand the implementation.
+### Summary
+When user starts the process of creating a form, `VeteranIntakeForm.cs` class is created and assigns to the veteran, and saves onto the database. As veteran continues with the process, in each steps of the process, `IntakeFormViewModels.cs` gets utilized to hold veterans input answers from `CreateStep.cshtml` views and reassigns to `VeteranIntakeForm`. When last page of `CreateStep.cshtml` appears, which acts as a summery page, all of the information from saved `IntakeFormViewModel.cs` gets reassigns to `IntakeFormViewModelMaster.cs` for validating purpose. During this process, veterans are required to go back to intake form process for any missing answers. Once form completed, veteran will be able to view, edit, delete, or create will document. 
 
 ## **VeteranIntakeFormController.cs**
 
-### Overall Process
+### General Process
 When veteran enters the form dashboard page `Veteran/Index`, user will have options to create a new application, continue filling out the form, or view completed form. Only certain links will be displayed based on the progress with the form.
 
 1. Creating a Form
@@ -106,4 +107,10 @@ This class gets saved onto the database with all of the answers to form question
 
 ## IntakeFormViewModel0.cs ~ IntakeFormViewModelMaster.cs
 
-These viewmodel classes are used in the view files. IntakeFormViewModel0 ~ IntakeFormViewModel7 holds different list of questions that are used in the first 7 views of form process. Once user inputs answers in the view page, data in these viewmodels gets reassigned to `VeteranIntakeForm` in the POST methods and saves into database. `IntakeFormViewModelMaster` is being used in the `CreateStep8`, where all filled answers in the `VeteranIntakeForm` 
+These viewmodel classes are used in the `CreateStep.cshtml`. IntakeFormViewModel0 ~ IntakeFormViewModel7 holds different list of questions that are used in the first 7 views of form process. Once veteran inputs answer in the view page, data in these viewmodels gets reassigned to `VeteranIntakeForm` in the POST methods and saves onto the database. At the end of the process, `IntakeFormViewModelMaster` is used in the `CreateStep8`, where `VeteranIntakeform` gets reassign to view Model Master and validate all the required properties. If any of required properties are missing, veterans are not allowed to move forward, veterans are required to go back to the process and answer those missing questions. 
+
+## **DocumentController.cs**
+
+Document controller is where `AllDocsViewModel` gets created to generate the Will document for Veteran. View model compiles its properties from completed `VeteranIntakeForm.cs` and displays onto pre-created official will documentation (`Views/Document/Confirmation.cshtml`). 
+
+**Note: Some of required AllDocsViewModel properties are not being asked during the intake form process. That needs to be addressed to allow Will to dynamically created in the future**
