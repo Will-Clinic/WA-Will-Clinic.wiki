@@ -1,4 +1,4 @@
-## Possible Deprecated Files
+## Possibly Deprecated Files
 
 ### MatchController.cs
 > This file appears to contain the same methods that reside in the MatchService class implementing the IMatchService interface. It can be found in the Controllers folder. Commenting out the entire controller appears to have no effect on the web application. Consider possibly deleting this file.
