@@ -1,4 +1,4 @@
-This service allows :
+This service allows users to CRUD operations on tables that are associated with Veteran or VeteranLibraryJunction classes:
 ```c#
         Task<Veteran> GetVeteranByPrincipalAsync(ClaimsPrincipal principal);
         Task<bool> MergeLibraryListWithVeteranAsync(string veteranId, IEnumerable<long> libraryIds);
